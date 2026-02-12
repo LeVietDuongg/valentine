@@ -349,7 +349,7 @@ function renderCoupons() {
             <div class="coupon-icon">${icon}</div>
             <div class="coupon-info">
                 <h3>${coupon}</h3>
-                <p>Có hiệu lực đến 31 tháng 12, 2025</p>
+                <p>Có hiệu lực đến 31 tháng 12, 2099</p>
             </div>
         `;
         list.appendChild(card);
