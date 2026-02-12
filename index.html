@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Valentine's Day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body oncontextmenu="return false" ondragstart="return false" onselectstart="return false">
+    <!-- Floating Hearts Background -->
+    <div id="hearts-container"></div>
+    <!-- Dreamy Light Particles -->
+    <div id="particles-container"></div>
+
+    <!-- ==================== SCREEN 1: SPLASH ==================== -->
+    <div id="screen-splash" class="screen active">
+        <div class="splash-glow"></div>
+        <div class="splash-content">
+            <div class="splash-icon">
+                <span class="lock-emoji">🔐</span>
+                <div class="heart-pulse">💕</div>
+            </div>
+            <div class="splash-loader">
+                <div class="dot dot1"></div>
+                <div class="dot dot2"></div>
+                <div class="dot dot3"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCREEN 2: QUESTION ==================== -->
+    <div id="screen-question" class="screen">
+        <div class="question-glow"></div>
+        <div class="question-content">
+            <div class="calendar-3d">
+                <div class="calendar-inner">
+                    <div class="calendar-rings">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="calendar-body">
+                        <div class="calendar-number">14</div>
+                        <div class="calendar-dots">
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="floating-hearts-calendar">
+                        <span>💗</span><span>💕</span><span>💖</span><span>💗</span>
+                    </div>
+                </div>
+            </div>
+            <h1 class="question-title">Bạn có muốn làm Valentine của mình không?</h1>
+            <button id="btn-yes" class="btn btn-yes" onclick="handleYes()">Có chứ!</button>
+            <button id="btn-no" class="btn btn-no" onclick="handleNo()">Không</button>
+        </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: YES RESPONSE (Congratulations) ==================== -->
+    <div id="screen-yes" class="screen">
+        <div class="blurred-bg"></div>
+        <div class="modal-card modal-3d">
+            <div class="confetti-burst"></div>
+            <h2 class="congrats-title">Chúc mừng!</h2>
+            <p class="congrats-text">Bạn đã chọn đúng rồi đó – kể từ ngày bạn chọn mình luôn hahaha.</p>
+            <button class="btn btn-continue" onclick="goToSpinWheel()">Tiếp tục</button>
+        </div>
+    </div>
+
+    <!-- ==================== SCREEN 4: NO RESPONSE (Angry Cat) ==================== -->
+    <div id="screen-no" class="screen">
+        <div class="no-content">
+            <button class="btn-back" onclick="goBack('screen-question')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <h1 class="no-title">Sao dám nói KHÔNG!</h1>
+            <div class="cat-image">
+                <div class="cat-emoji">😾</div>
+                <div class="angry-marks">
+                    <span>💢</span><span>💢</span>
+                </div>
+            </div>
+            <h2 class="try-plus-title">Thử Valentine Plus ngay!</h2>
+            <ul class="plus-features">
+                <li>✅ Không quảng cáo khi hẹn hò</li>
+                <li>✅ Mở khóa trải nghiệm Valentine đầy đủ</li>
+                <li>✅ Không được hủy đâu nha</li>
+            </ul>
+            <div class="pricing-cards">
+                <div class="price-card price-annual">
+                    <div class="price-amount">₫999.000/Năm</div>
+                    <div class="price-sub">₫87.000/tháng</div>
+                </div>
+                <div class="price-card price-monthly">
+                    <div class="price-amount">₫99.000/Tháng</div>
+                    <div class="price-sub">7 ngày dùng thử</div>
+                </div>
+            </div>
+            <p class="or-just-yes">Hay là cứ nói Có đi...</p>
+            <button class="btn btn-yes-final" onclick="handleYesFromNo()">Có!</button>
+        </div>
+    </div>
+
+    <!-- ==================== SCREEN 4b: NO -> YES Congratulations ==================== -->
+    <div id="screen-no-yes" class="screen">
+        <div class="blurred-bg"></div>
+        <div class="modal-card modal-3d">
+            <h2 class="congrats-title">Chúc mừng!</h2>
+            <p class="congrats-text">Bạn đã chọn đúng rồi đó – kể từ ngày bạn chọn mình luôn hahaha.</p>
+            <button class="btn btn-continue" onclick="goToSpinWheel()">Tiếp tục</button>
+        </div>
+    </div>
+
+    <!-- ==================== SCREEN 5: SPIN WHEEL ==================== -->
+    <div id="screen-spin" class="screen">
+        <div class="spin-content">
+            <h1 class="spin-title">Quay bánh xe và nhận phiếu quà!</h1>
+            <p class="spin-subtitle" id="spin-subtitle">Bạn có 3 lượt quay! Tin vào linh cảm nhé!</p>
+            <div class="wheel-container">
+                <div class="wheel-pointer">▼</div>
+                <canvas id="wheelCanvas" width="320" height="320"></canvas>
+                <div class="wheel-center"></div>
+            </div>
+            <button id="btn-spin" class="btn btn-spin" onclick="spinWheel()">Quay</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: Spin Result ==================== -->
+    <div id="modal-spin-result" class="modal-overlay">
+        <div class="blurred-bg"></div>
+        <div class="modal-card modal-3d">
+            <div class="gift-icon">🎁</div>
+            <h2 class="congrats-title">Chúc mừng!</h2>
+            <p class="congrats-text" id="spin-result-text">Bạn đã nhận được Ôm miễn phí!</p>
+            <button class="btn btn-continue" onclick="closeSpinResult()">Tiếp tục</button>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL: All Coupons Won ==================== -->
+    <div id="modal-all-coupons" class="modal-overlay">
+        <div class="blurred-bg"></div>
+        <div class="modal-card modal-3d">
+            <div class="triple-gifts">
+                <span>🎁</span><span>💝</span><span>🎁</span>
+            </div>
+            <h2 class="congrats-title">Chúc mừng!</h2>
+            <p class="congrats-text" id="coupons-won-text">Bạn đã nhận được 3 phiếu quà!</p>
+            <button class="btn btn-continue" onclick="goToCoupons()">Nhận ngay</button>
+        </div>
+    </div>
+
+    <!-- ==================== SCREEN 6: MY COUPONS ==================== -->
+    <div id="screen-coupons" class="screen">
+        <div class="coupons-content">
+            <div class="coupons-header">
+                <button class="btn-back" onclick="goBack('screen-spin')">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <h1 class="coupons-title">Phiếu Quà Của Tôi</h1>
+            </div>
+            <div id="coupon-list" class="coupon-list">
+                <!-- Coupons will be inserted here -->
+            </div>
+            <div class="envelope-card" onclick="goToLetter()">
+                <div class="envelope-icon">💌</div>
+                <h2 class="envelope-title">Bạn có thư mới!</h2>
+                <button class="btn btn-continue">Nhấn để đọc</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SCREEN 7: LETTER (Envelope) ==================== -->
+    <div id="screen-envelope" class="screen">
+        <div class="envelope-glow"></div>
+        <div class="envelope-scene">
+            <div class="envelope-3d" id="envelope3d" onclick="openEnvelope()">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <div class="envelope-ribbon">🎀</div>
+                </div>
+            </div>
+            <p class="tap-text">Nhấn vào phong bì để mở</p>
+        </div>
+    </div>
+
+    <!-- ==================== SCREEN 8: LOVE LETTER ==================== -->
+    <div id="screen-letter" class="screen">
+        <div class="letter-scroll-wrapper">
+            <!-- Letter Scene -->
+            <div class="letter-scene">
+                <div class="letter-envelope-bg"></div>
+                <div class="letter-paper">
+                    <div class="letter-hearts-deco">
+                        <span>💕</span><span>💗</span><span>💖</span>
+                    </div>
+                    <div class="letter-content" id="letterContent">
+                        <p class="letter-greeting letter-line">Tình yêu của anh,</p>
+                        <p class="letter-body letter-line">
+                            Từ khoảnh khắc em mở trang web này, em đã biết rồi đấy — không có đường thoát đâu, em chính thức là Valentine của anh rồi!
+                        </p>
+                        <p class="letter-body letter-line">
+                            Mỗi ngày bên em đều là một ngày đặc biệt. Anh trân trọng từng khoảnh khắc, từng nụ cười, từng giây phút bên nhau. Em là điều tuyệt vời nhất đã đến trong cuộc đời anh.
+                        </p>
+                        <p class="letter-body letter-line">
+                            Mong rằng những ngày tháng của chúng mình sẽ luôn tràn đầy tình yêu, tiếng cười và những kỷ niệm ngọt ngào nhất.
+                        </p>
+                        <p class="letter-body letter-line">
+                            Chúc Valentine vui vẻ nhé em yêu! 💝
+                        </p>
+                        <p class="letter-closing letter-line">Mãi yêu em,</p>
+                        <p class="letter-signature letter-line">Anh ❤️</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video Memory Section -->
+            <div class="video-section">
+                <h2 class="video-title">🎬 Kỷ Niệm Của Chúng Mình</h2>
+                <p class="video-subtitle">Những khoảnh khắc đáng nhớ nhất bên nhau</p>
+
+                <div class="video-container" id="videoContainer">
+                    <video id="memoryVideo" class="memory-video has-source"
+                           controls playsinline preload="metadata"
+                           controlsList="nodownload noplaybackrate"
+                           disablePictureInPicture
+                           oncontextmenu="return false">
+                        <source src="videos/video2.mp4" type="video/mp4">
+                    </video>
+                    <!-- Shield chống click-save video -->
+                    <div class="video-shield" id="videoShield" onclick="toggleVideoPlay()"></div>
+                </div>
+
+                <div class="video-heart-divider">
+                    <span>💕</span><span>💖</span><span>💕</span>
+                </div>
+                <p class="video-caption">💕 Mỗi khoảnh khắc bên nhau đều là kỷ niệm đáng trân trọng 💕</p>
+
+                <!-- Photo Gallery 4 ảnh (static) -->
+                <h3 class="photo-gallery-title">📸 Góc ảnh kỷ niệm</h3>
+                <div class="photo-gallery-grid">
+                    <div class="photo-gallery-item has-image">
+                        <img src="images/photo1.jpg" alt="Kỷ niệm 1" class="loaded protected-img" draggable="false">
+                        <div class="img-shield"></div>
+                    </div>
+                    <div class="photo-gallery-item has-image">
+                        <img src="images/photo2.jpg" alt="Kỷ niệm 2" class="loaded protected-img" draggable="false">
+                        <div class="img-shield"></div>
+                    </div>
+                    <div class="photo-gallery-item has-image">
+                        <img src="images/photo3.jpg" alt="Kỷ niệm 3" class="loaded protected-img" draggable="false">
+                        <div class="img-shield"></div>
+                    </div>
+                    <div class="photo-gallery-item has-image">
+                        <img src="images/photo4.jpg" alt="Kỷ niệm 4" class="loaded protected-img" draggable="false">
+                        <div class="img-shield"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="replay-section">
+                <button class="btn btn-replay" onclick="replay()">🔄 Xem lại</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
